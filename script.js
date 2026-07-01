@@ -58,17 +58,6 @@
       return nested.length ? nested : [slide];
     });
 
-    let startX = 0;
-    let startY = 0;
-    let pointerStartX = 0;
-    let pointerStartY = 0;
-    let activeIndex = 0;
-    let lastGestureTime = 0;
-
-    function isInteractiveTarget(target) {
-      return target instanceof Element && Boolean(target.closest("a, button, video, audio"));
-    }
-
     function currentIndex() {
       const viewportTop = window.scrollY + window.innerHeight * 0.35;
       let bestIndex = 0;
@@ -87,80 +76,10 @@
     }
 
     function goTo(index) {
-      activeIndex = Math.max(0, Math.min(slides.length - 1, index));
-      slides[activeIndex].scrollIntoView({ behavior: "smooth", block: "start" });
-      history.replaceState(null, "", "#/" + activeIndex);
+      const targetIndex = Math.max(0, Math.min(slides.length - 1, index));
+      slides[targetIndex].scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", "#/" + targetIndex);
     }
-
-    function navigateFromGesture(endX, endY, beginX, beginY) {
-      const now = Date.now();
-      if (now - lastGestureTime < 300) {
-        return;
-      }
-      lastGestureTime = now;
-
-      const dx = endX - beginX;
-      const dy = endY - beginY;
-      const isSwipe = Math.max(Math.abs(dx), Math.abs(dy)) > 44;
-
-      if (!isSwipe) {
-        goTo(activeIndex + (endX > window.innerWidth / 2 ? 1 : -1));
-        return;
-      }
-
-      if (Math.abs(dy) >= Math.abs(dx)) {
-        goTo(activeIndex + (dy < 0 ? 1 : -1));
-      } else {
-        goTo(activeIndex + (dx < 0 ? 1 : -1));
-      }
-    }
-
-    document.addEventListener("touchstart", (event) => {
-      const touch = event.changedTouches[0];
-      if (!touch) {
-        return;
-      }
-      startX = touch.clientX;
-      startY = touch.clientY;
-      activeIndex = currentIndex();
-    }, { passive: true });
-
-    document.addEventListener("touchend", (event) => {
-      if (isInteractiveTarget(event.target)) {
-        return;
-      }
-
-      const touch = event.changedTouches[0];
-      if (!touch) {
-        return;
-      }
-
-      navigateFromGesture(touch.clientX, touch.clientY, startX, startY);
-    }, { passive: true });
-
-    document.addEventListener("pointerdown", (event) => {
-      if (isInteractiveTarget(event.target)) {
-        return;
-      }
-      pointerStartX = event.clientX;
-      pointerStartY = event.clientY;
-      activeIndex = currentIndex();
-    });
-
-    document.addEventListener("pointerup", (event) => {
-      if (isInteractiveTarget(event.target)) {
-        return;
-      }
-      navigateFromGesture(event.clientX, event.clientY, pointerStartX, pointerStartY);
-    });
-
-    document.addEventListener("click", (event) => {
-      if (isInteractiveTarget(event.target) || Date.now() - lastGestureTime < 300) {
-        return;
-      }
-      activeIndex = currentIndex();
-      navigateFromGesture(event.clientX, event.clientY, event.clientX, event.clientY);
-    });
 
     const hashIndex = Number((location.hash || "").replace(/[^0-9]/g, ""));
     if (Number.isFinite(hashIndex) && hashIndex > 0) {
