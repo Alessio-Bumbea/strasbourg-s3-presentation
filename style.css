@@ -14,11 +14,17 @@
   box-sizing: border-box;
 }
 
+html {
+  background: var(--paper);
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
 }
 
 .reveal {
@@ -234,6 +240,8 @@ blockquote cite {
 .feature-image,
 .text-image {
   width: 100%;
+  max-width: 100%;
+  height: auto;
   max-height: 430px;
   object-fit: contain;
 }
@@ -512,7 +520,73 @@ blockquote cite {
     var(--paper);
 }
 
-@media (max-width: 820px) {
+@media (max-width: 900px), (pointer: coarse) and (max-width: 1100px) {
+  html,
+  body,
+  body.reveal-viewport {
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    touch-action: pan-y;
+  }
+
+  .reveal,
+  body.reveal-viewport .reveal,
+  .reveal .slides {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  .reveal .slides {
+    display: block !important;
+    text-align: left;
+  }
+
+  .reveal *,
+  .reveal *::before,
+  .reveal *::after {
+    min-width: 0;
+  }
+
+  .reveal .slides > section,
+  .reveal .slides > section > section {
+    position: relative !important;
+    inset: auto !important;
+    display: grid !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 100svh;
+    transform: none !important;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .reveal .slides > section.extra-stack {
+    display: contents !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .reveal .controls,
+  .reveal .progress,
+  .reveal .slide-number,
+  .reveal .pause-overlay {
+    display: none !important;
+    pointer-events: none !important;
+  }
+
   .content-slide,
   .title-slide {
     min-height: 100vh;
@@ -591,7 +665,20 @@ blockquote cite {
   .metric-grid,
   .conclusion-grid,
   .equation-images {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .timeline div,
+  .metric-grid div,
+  .conclusion-grid div,
+  .parameter-box,
+  .figure-card,
+  .large-figure {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .parameter-box strong {
@@ -599,8 +686,20 @@ blockquote cite {
   }
 
   .feature-image,
+  .text-image,
   .large-figure img {
+    width: 100%;
+    max-width: 100%;
     max-height: 290px;
+  }
+
+  .logo-strip {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .logo-strip img {
+    max-width: min(100%, 240px);
   }
 }
 
@@ -623,10 +722,12 @@ body.fallback-mode section.fallback-active {
   display: grid !important;
 }
 
+html.mobile-reader,
 body.mobile-reader {
   overflow: auto;
   overflow-x: hidden;
   background: var(--paper);
+  touch-action: pan-y;
 }
 
 body.mobile-reader .reveal,

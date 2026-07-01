@@ -45,7 +45,10 @@
     show(Number.isFinite(hashIndex) ? hashIndex : 0);
   }
 
+  const mobileReaderQuery = "(max-width: 900px), (pointer: coarse) and (max-width: 1100px)";
+
   function initMobileReader() {
+    document.documentElement.classList.add("mobile-reader");
     document.body.classList.add("mobile-reader");
     window.__deckInitState = "mobile-reader";
   }
@@ -59,7 +62,7 @@
 
     initialized = true;
     try {
-      if (window.matchMedia("(max-width: 820px) and (orientation: portrait)").matches) {
+      if (window.matchMedia(mobileReaderQuery).matches) {
         initMobileReader();
         return;
       }
