@@ -530,7 +530,7 @@ blockquote cite {
     min-height: 100%;
     overflow-x: hidden !important;
     overflow-y: auto !important;
-    touch-action: pan-y;
+    touch-action: auto;
   }
 
   .reveal,
@@ -724,18 +724,34 @@ body.fallback-mode section.fallback-active {
 
 html.mobile-reader,
 body.mobile-reader {
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 100%;
   overflow: auto;
-  overflow-x: hidden;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
   background: var(--paper);
-  touch-action: pan-y;
+  touch-action: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.mobile-reader {
+  scroll-behavior: smooth;
 }
 
 body.mobile-reader .reveal,
 body.mobile-reader .slides {
-  width: 100%;
-  height: auto;
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
   min-height: 100vh;
-  overflow: visible;
+  overflow: visible !important;
+  pointer-events: auto !important;
+  touch-action: auto;
 }
 
 body.mobile-reader .slides {
