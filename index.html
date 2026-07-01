@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Impact of Smart Specialisation Strategies on Steering Innovation</title>
+  <meta name="description" content="A web presentation on the causal impact of EU Smart Specialisation Strategies on regional innovation.">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section class="title-slide" data-state="title">
+        <div class="brand-row" aria-label="Institutional logos">
+          <img src="assets/images/image1.png" alt="Centro Studi delle Camere di Commercio Guglielmo Tagliacarne">
+          <img src="assets/images/image3.png" alt="Universitas Mercatorum">
+        </div>
+
+        <div class="title-layout">
+          <div class="title-copy">
+            <p class="eyebrow">Strasbourg, 2026</p>
+            <h1>The Impact of Smart<br class="phone-only"> Specialisation<br class="phone-only"> Strategies on Steering Innovation</h1>
+            <p class="subtitle">A causal map of EU S3 policy at the technology level</p>
+            <p class="authors">Alessio Bumbea, Andrea Mazzitelli, Emanuele Pugliese</p>
+          </div>
+
+          <figure class="qr-panel">
+            <a class="qr-image" href="https://example.com/strasbourg-s3-presentation/" id="deck-url">
+              <img src="assets/qr-code.png" alt="QR code to open the web presentation">
+            </a>
+            <figcaption>
+              <strong>Scan to follow on your phone</strong>
+              <span>Draft URL: <a class="qr-url" href="https://example.com/strasbourg-s3-presentation/">https://example.com/strasbourg-s3-presentation/</a></span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="content-slide motivation">
+        <p class="eyebrow">01. Motivation</p>
+        <h2>Economic complexity suggests a directional view of policy</h2>
+        <div class="split-layout">
+          <div>
+            <p class="lead">Economic complexity shifts attention from <strong>how much</strong> activity is performed to <strong>what agents are capable of doing</strong> when multiple alternatives are possible.</p>
+            <p>We apply the same intuition to institutions: policies may not only raise or lower innovation, but also steer regional development toward some technological directions and away from others.</p>
+          </div>
+          <blockquote>
+            "Towards an Evolutionary Perspective on Institutions in Economic Geography"
+            <cite>Boschma (2025)</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="content-slide s3-slide">
+        <p class="eyebrow">02. Smart Specialisation Strategies</p>
+        <h2>S3 turns fragmented innovation policy into place-based direction</h2>
+        <div class="media-layout">
+          <img class="feature-image" src="assets/images/image6.png" alt="Smart Specialisation Strategy logo">
+          <div class="compact-list">
+            <p><strong>Before S3:</strong> fragmented innovation strategies and duplication of efforts across regions.</p>
+            <p><strong>Policy shift:</strong> S3 became a requirement for access to ESIF research and development funds from 2014 to 2020, and was confirmed for 2021 to 2027.</p>
+            <p><strong>Interpretation:</strong> strategies do not directly assign funds; they give direction to future policy choices.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-slide question-slide">
+        <p class="eyebrow">03. Research question</p>
+        <h2>Do S3 strategies steer innovation at the NUTS2 regional level?</h2>
+        <div class="statement-grid">
+          <div class="big-statement">Effective strategies change the direction of regional development.</div>
+          <div class="supporting-points">
+            <p>They can favor certain kinds of innovation while inhibiting others.</p>
+            <p>We use patents as a proxy for regional innovation trajectories.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-slide dml-intuition">
+        <p class="eyebrow">04. Double Machine Learning</p>
+        <h2>We translate policy evaluation into two forecasting problems</h2>
+        <div class="two-column">
+          <div class="step-stack">
+            <p><span>1</span>Given regional characteristics, what policy profile should we expect?</p>
+            <p><span>2</span>Given regional characteristics, what future innovation should we expect?</p>
+            <p><span>3</span>Unexpected policy variation is the signal that can identify steering.</p>
+          </div>
+          <figure class="figure-card">
+            <img src="assets/images/image8.jpeg" alt="Causal graph linking confounders, treatment, and outcome">
+            <figcaption>Policy impact is estimated after accounting for observed regional structure.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="content-slide innovation-slide">
+        <p class="eyebrow">05. Measuring innovation</p>
+        <h2>Patents reveal the direction of regional innovation</h2>
+        <div class="media-layout reverse">
+          <div class="compact-list">
+            <p>Innovation is proxied by the log number of patents for each IPC subsection, region, and year.</p>
+            <p>The IPC hierarchy maps technological activity into comparable domains.</p>
+            <p class="source-note">Risch et al. (2020); de Rassenfosse, Kozak and Seliger (2019).</p>
+          </div>
+          <img class="feature-image wide" src="assets/images/image9.png" alt="IPC hierarchy example">
+        </div>
+      </section>
+
+      <section class="content-slide s3-measure-slide">
+        <p class="eyebrow">06. Measuring S3</p>
+        <h2>Each region can hold multiple seven-year strategies</h2>
+        <div class="timeline">
+          <div><strong>Region</strong><span>NUTS2 policy context</span></div>
+          <div><strong>Strategies</strong><span>Multiple domains can coexist</span></div>
+          <div><strong>Duration</strong><span>Seven-year programming windows</span></div>
+          <div><strong>Treatments</strong><span>42 S3 policy variables</span></div>
+        </div>
+        <img class="text-image" src="assets/images/image10.png" alt="Example S3 strategy descriptions extracted as text">
+      </section>
+
+      <section class="content-slide covariates-slide">
+        <p class="eyebrow">07. Covariates</p>
+        <h2>Regional structure is modeled with Eurostat covariates and time averages</h2>
+        <div class="metric-grid">
+          <div><strong>121</strong><span>regional covariates</span></div>
+          <div><strong>121</strong><span>time averages for correlated random effects</span></div>
+          <div><strong>1,754</strong><span>panel observations</span></div>
+          <div><strong>R<sup>2</sup> ~ 0.84</strong><span>similar performance across reasonable specifications</span></div>
+        </div>
+        <div class="logo-strip">
+          <img src="assets/images/image11.png" alt="Eurostat logo">
+          <img src="assets/images/image12.png" alt="EconML logo">
+        </div>
+      </section>
+
+      <section class="content-slide equations-slide">
+        <p class="eyebrow">08. Double machine learning setup</p>
+        <h2>One causal parameter for every treatment-outcome pair</h2>
+        <div class="equation-layout">
+          <div class="equation-images">
+            <img src="assets/images/image13.png" alt="Partially linear model equations">
+            <img src="assets/images/image15.png" alt="Outcome and treatment nuisance functions">
+            <img src="assets/images/image16.png" alt="Residualized outcome and treatment">
+            <img src="assets/images/image17.png" alt="Residualized causal equation">
+          </div>
+          <div class="parameter-box">
+            <strong>924</strong>
+            <span>parameters: 42 treatments by 22 innovation outcomes</span>
+            <p>Chernozhukov et al. (2018): Double/Debiased Machine Learning.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-slide matrix-slide">
+        <p class="eyebrow">09. A matrix of results</p>
+        <h2>S3 policies can steer innovation in positive and negative directions</h2>
+        <figure class="large-figure">
+          <img src="assets/images/image20.png" alt="Heatmap of S3 impacts on technological fields">
+          <figcaption>Estimated impacts vary across economic, scientific, and policy domains.</figcaption>
+        </figure>
+      </section>
+
+      <section class="content-slide matrix-slide significant">
+        <p class="eyebrow">10. Statistically significant pairs</p>
+        <h2>Filtering highlights the strongest policy-technology links</h2>
+        <figure class="large-figure">
+          <img src="assets/images/image21.png" alt="Sparse matrix of statistically significant S3 impacts">
+          <figcaption>Only statistically significant treatment-outcome pairs are retained for interpretation.</figcaption>
+        </figure>
+      </section>
+
+      <section class="content-slide conclusions-slide">
+        <p class="eyebrow">11. Conclusions</p>
+        <h2>S3 strategies appear to redirect regional innovation processes</h2>
+        <div class="conclusion-grid">
+          <div>
+            <strong>Finding</strong>
+            <p>S3 policies favor some technological directions while inhibiting others.</p>
+          </div>
+          <div>
+            <strong>Policy mixes</strong>
+            <p>Next step: test whether policies interact through multi-output models or dimensionality reduction.</p>
+          </div>
+          <div>
+            <strong>Policy text</strong>
+            <p>LLM embeddings can introduce the knowledge contained in strategy descriptions.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-slide thanks-slide">
+        <h2>Thank you for the attention</h2>
+        <div class="thanks-layout">
+          <div>
+            <p class="contact-label">Personal contacts</p>
+            <p class="contact-name">Alessio Bumbea</p>
+            <p><a href="mailto:alessio.bumbea@unimercatorum.it">alessio.bumbea@unimercatorum.it</a></p>
+            <p><a href="https://www.linkedin.com/in/alessio-bumbea-23243222a">linkedin.com/in/alessio-bumbea-23243222a</a></p>
+          </div>
+          <figure class="qr-panel small">
+            <img src="assets/qr-code.png" alt="QR code to open the web presentation">
+            <figcaption>Slides and extra material</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="extra-stack">
+        <section class="content-slide extra-title">
+          <p class="eyebrow">Backup</p>
+          <h2>Extra material</h2>
+          <p>Methodological details and background slides are available below this point in the web deck.</p>
+        </section>
+
+        <section class="content-slide">
+          <p class="eyebrow">Backup A</p>
+          <h2>False discovery rate</h2>
+          <div class="media-layout">
+            <img class="feature-image" src="assets/images/image23.png" alt="Benjamini-Hochberg false discovery rate correction chart">
+            <div class="compact-list">
+              <p>We reject the null hypothesis only for matrix elements below the selected threshold.</p>
+              <p>Debiased Lasso inference supports valid confidence intervals and p-values in high-dimensional settings.</p>
+              <p class="source-note">Benjamini and Hochberg (1995).</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-slide">
+          <p class="eyebrow">Backup B</p>
+          <h2>From prediction to causation</h2>
+          <div class="media-layout reverse">
+            <div class="compact-list">
+              <p>Forecasting asks whether tomorrow is going to rain.</p>
+              <p>Causality asks whether an intervention changed the weather.</p>
+              <p>Machine learning helps with prediction; causal inference explains relationships.</p>
+            </div>
+            <img class="feature-image" src="assets/images/image24.png" alt="Illustration of rain and intervention">
+          </div>
+        </section>
+
+        <section class="content-slide">
+          <p class="eyebrow">Backup C</p>
+          <h2>What is Smart Specialisation?</h2>
+          <div class="statement-grid">
+            <div class="big-statement">Place-based innovation strategies for efficient public R&amp;I investment.</div>
+            <div class="supporting-points">
+              <p>Goal: identify and develop regional comparative advantages.</p>
+              <p>Focus: align policy with economic and knowledge strengths.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-slide">
+          <p class="eyebrow">Backup D</p>
+          <h2>Why measuring policy impact is hard</h2>
+          <div class="two-column">
+            <div class="compact-list">
+              <p>Policy evaluation rarely offers controlled experiments.</p>
+              <p>Regions receive multiple treatments at the same time.</p>
+              <p>Regional lock-in and inertial forces can resist change.</p>
+            </div>
+            <figure class="figure-card">
+              <img src="assets/images/image25.png" alt="Policy evaluation graphic">
+              <figcaption>Evaluation must separate policy signal from regional context.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="script.js?v=20260629"></script>
+</body>
+</html>
